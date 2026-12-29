@@ -18,5 +18,5 @@ export function hurt(g: Game, f: Foe, damage: number, pierce = false): void {
   g.gold += f.def.gold;
   g.emit({ type: 'death', x: f.x, y: f.y, kind: f.kind });
   const split = f.def.split;
-  if (split) for (let i = 0; i < split.count; i++) spawn(g, split.into as SlimeId, f.path, Math.max(0, f.d - i * TILE * 7 / 16), f.wave);
+  if (split) for (let i = 0; i < split.count; i++) spawn(g, split.into, f.path, Math.max(0, f.d - i * TILE * 7 / 16), f.wave);
 }

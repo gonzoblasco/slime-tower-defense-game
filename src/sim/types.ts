@@ -7,7 +7,7 @@ export interface Path { seg: { a: Vec; b: Vec; l: number; at: number }[]; len: n
 export interface Vec { x: number; y: number }
 
 export interface Foe extends Vec {
-  id: number; kind: SlimeId; def: SlimeDef; path: number; d: number;
+  id: number; kind: SlimeId; def: SlimeDef<SlimeId>; path: number; d: number;
   hp: number; max: number; slow: number; slowT: number; burn: number; burnT: number;
   flash: number; wave: number;
 }

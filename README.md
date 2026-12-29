@@ -4,7 +4,14 @@ A pixel art tower defense: place turrets beside the road and stop the slimes bef
 
 ## How to play
 
-Download or clone the repository and open `index.html` in a modern browser. There is nothing to install or build.
+Play it in the browser at <https://gonzoblasco.github.io/slime-tower-defense-game/> (live once GitHub Pages is enabled), or run it locally with [Node.js](https://nodejs.org) 22:
+
+```sh
+npm install
+npm run dev
+```
+
+Then open the address it prints.
 
 1. Pick a map. Only Meadow is open at first.
 2. Choose a turret and click a free tile. You can't build on the road or on scenery.
@@ -42,24 +49,35 @@ Watch for slimes that change the answer: Stone slimes are armored, Pink ones spl
 
 Winning earns up to 3 stars per map, based on the lives you have left: 3 for at least 90%, 2 for at least 50%, otherwise 1. Dunes opens at 1 total star and Hollow at 3. Stars also buy permanent perks (more gold, lives or damage), and you can reset them to spend the stars differently. Progress is saved in your browser.
 
-## Balance test
+## Project layout
 
-`test/balance.js` runs the real game code in a headless browser, with no one playing. Simple bots try every map: one builds nothing, one builds only Arrows, and one mixes turrets. It needs [Node.js](https://nodejs.org) and [Playwright](https://playwright.dev):
+| Folder | What lives there | May use |
+|---|---|---|
+| `src/data` | Towers, slimes, maps, perks | nothing else |
+| `src/sim` | The rules. No screen, no sound | `data` |
+| `src/render`, `src/audio`, `src/ui` | Drawing, sound, menu, HUD and saving | `data`, `sim` |
+| `src/app.ts` | Connects them: loop and input | everything |
+
+## Adding content
+
+- **Map:** add an entry to `src/data/maps.ts` with a new `id`. Saved stars are tied to the `id`, so never rename one.
+- **Slime:** add an entry to `src/data/slimes.ts` and use it in a wave.
+- **Tower:** add an entry to `src/data/towers.ts`. The project then won't compile until you give it a look (`src/render/towers.ts`) and a sound (`src/audio/sound.ts`).
+- **A new way of attacking:** add its `kind` in `src/data/towers.ts` and handle it in `src/sim/attacks.ts`.
+
+## Tests
 
 ```sh
-npm install --no-save playwright
-npx playwright install chromium
-node test/balance.js
+npx playwright install chromium   # once
+npm test
 ```
 
-It prints each bot's result and then these checks, exiting with an error if any fails:
+This type-checks, builds, and runs the build in a headless browser:
 
-- No console errors.
-- Building nothing loses on every map.
-- The mixed bot wins every map.
-- The Arrow-only bot loses on Dunes and Hollow.
-- Progress survives a page reload.
+- **Golden trace:** scripted games must produce exactly the recorded states (`test/golden.json`). It catches any change in behaviour, even one that leaves the winner unchanged.
+- **Balance:** building nothing loses, a mix of turrets wins every map, and Arrows alone lose on Dunes and Hollow.
+- **Interface:** building, targeting, selling, pausing, perks and saved progress.
 
-Run it after changing costs, damage, slime stats or waves. Passing means the difficulty rules still hold, not that the game is fun: the bots play crudely and use no perks.
+If you changed the rules on purpose, run `npm run build && node test/run.cjs --update` and commit the new `golden.json` with the change. The tests don't cover how it sounds, how it feels to play, or real phones.
 
-See [DESIGN.md](DESIGN.md) for the design decisions.
+See [DESIGN.md](DESIGN.md) for the game design and [docs/adr](docs/adr) for technical decisions.
