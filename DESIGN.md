@@ -23,7 +23,7 @@ The path is fixed, so the player's questions are **where** (how much road a tile
 ## Art brief (fixed before building)
 Original pixel art drawn in code, 320x176 canvas, 16 px tiles, nearest-neighbour scaling.
 Top-down, one palette per map, dark outlines, slimes squash and stretch, splats on death.
-Chiptune sound synthesised in the browser. No external files, no network.
+Chiptune sound synthesised in the browser. No art or audio files, no network requests while playing.
 
 ## Gates (written before tuning)
 1. No console errors.
