@@ -25,8 +25,7 @@ export function fire(g: Game, t: Tower): void {
   t.aim = Math.atan2(f.y - t.y, f.x - t.x);
   t.cd = level.cooldown;
   t.kick = .12;
-  // tx/ty are filled in on the shot's first move, while its target is still alive.
-  const shot = { x: t.x, y: t.y, target: f, tx: NaN, ty: NaN, damage };
+  const shot = { x: t.x, y: t.y, target: f, tx: f.x, ty: f.y, damage };
   switch (def.kind) {
     case 'bolt': g.shots.push({ ...shot, kind: 'bolt', speed: 190 }); break;
     case 'splash': g.shots.push({ ...shot, kind: 'splash', speed: 120, radius: def.levels[t.lvl].radius * TILE }); break;
