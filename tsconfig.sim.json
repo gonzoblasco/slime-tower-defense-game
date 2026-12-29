@@ -1,0 +1,6 @@
+{
+  "//": "The rules must not depend on the browser: no DOM library here, so touching it fails to compile.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2022"], "types": [] },
+  "include": ["src/data", "src/sim"]
+}
