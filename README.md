@@ -4,7 +4,7 @@ A pixel art tower defense: place turrets beside the road and stop the slimes bef
 
 ## How to play
 
-Play it in the browser at <https://gonzoblasco.github.io/slime-tower-defense-game/> (live once GitHub Pages is enabled), or run it locally with [Node.js](https://nodejs.org) 22:
+Play it in the browser at <https://gonzoblasco.github.io/slime-tower-defense-game/>, or run it locally with [Node.js](https://nodejs.org) 22:
 
 ```sh
 npm install
@@ -72,7 +72,7 @@ npx playwright install chromium   # once
 npm test
 ```
 
-This type-checks, builds, and runs the build in a headless browser:
+This type-checks, builds a test version (the public build plus the `window.__td` hook the tests drive) and runs it in a headless browser:
 
 - **Golden trace:** scripted games must produce exactly the recorded states (`test/golden.json`). It catches any change in behaviour, even one that leaves the winner unchanged.
 - **Balance:** building nothing loses, a mix of turrets wins every map, and Arrows alone lose on Dunes and Hollow.

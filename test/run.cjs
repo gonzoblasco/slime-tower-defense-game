@@ -1,4 +1,4 @@
-// npm test: serves the production build and runs every check against it.
+// npm test: serves the test build (production build plus window.__td) and runs every check against it.
 // node test/run.cjs --update   re-records golden.json after an intended rule change.
 const fs = require('fs');
 const path = require('path');
@@ -11,7 +11,7 @@ const GOLDEN = path.join(__dirname, 'golden.json');
 
 (async () => {
   const { preview } = await import('vite');
-  const server = await preview({ root: path.join(__dirname, '..'), preview: { port: 4173 }, logLevel: 'silent' });
+  const server = await preview({ root: path.join(__dirname, '..'), build: { outDir: 'dist-test' }, preview: { port: 4173 }, logLevel: 'silent' });
   const url = server.resolvedUrls.local[0];
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1100, height: 760 } });

@@ -39,6 +39,6 @@ export class Menu {
       <div class="cards">${maps.join('')}</div>
       <p>Perks · ${free} star(s) to spend</p>
       <div class="cards">${perks.join('')}</div>
-      <div class="cards"><button data-reset>Reset perks</button></div>`;
+      <div class="cards"><button data-reset ${spentStars(save) ? '' : 'disabled'}>Reset perks</button></div>`;
   }
 }

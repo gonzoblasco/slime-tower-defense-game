@@ -18,6 +18,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      # The public build, without the test hook. Fail if the hook leaked into it.
+      - run: npm run build && ! grep -rq '__td' dist
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

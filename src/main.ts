@@ -4,4 +4,5 @@ import { installTestHook } from './test-hook';
 
 const app = new App();
 app.start();
-installTestHook(app);
+// Only test builds (vite build --mode test) expose window.__td; the public build drops it.
+if (import.meta.env.MODE === 'test') installTestHook(app);
