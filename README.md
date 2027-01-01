@@ -78,6 +78,6 @@ This type-checks, builds a test version (the public build plus the `window.__td`
 - **Balance:** building nothing loses, a mix of turrets wins every map, and Arrows alone lose on Dunes and Hollow.
 - **Interface:** building, targeting, selling, pausing, perks and saved progress.
 
-If you changed the rules on purpose, run `npm run build && node test/run.cjs --update` and commit the new `golden.json` with the change. The tests don't cover how it sounds, how it feels to play, or real phones.
+If you changed the rules on purpose, run `npm run build:test && node test/run.cjs --update` and commit the new `golden.json` with the change. The tests don't cover how it sounds, how it feels to play, or real phones.
 
 See [DESIGN.md](DESIGN.md) for the game design and [docs/adr](docs/adr) for technical decisions.
